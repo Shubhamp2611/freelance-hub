@@ -214,6 +214,13 @@ Agent: add one block per file using this template.
 - Why it is written this way: Uses Supertest against `app` directly (no bound port) with `setup.js` managing the in-memory DB.
 - Check yourself: Why did `tests/setup.js` need to set `JWT_SECRET` at module top-level instead of inside `beforeAll`?
 
+### server/tests/applications.test.js
+- Purpose: Integration test suite covering applying to jobs, duplicate/closed-job rules, owner applicant views, freelancer `/mine`, and accept/reject state transitions.
+- Key parts: Tests `POST /api/jobs/:id/applications`, `GET /api/jobs/:id/applications`, `GET /api/applications/mine`, `PATCH /api/applications/:id/status`.
+- Connects to: `tests/setup.js`, `src/app.js`, `src/models/Job.js`, `src/models/Application.js`.
+- Why it is written this way: Calls `await Application.init()` in `beforeEach` so the unique compound index `{ job: 1, freelancer: 1 }` is active before duplicate-key tests run.
+- Check yourself: Why might a duplicate-key test fail to return 409 if `Application.init()` hasn't finished creating indexes?
+
 ## 5. Decisions
 Record any choice made where the spec was silent.
 

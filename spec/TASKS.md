@@ -30,7 +30,7 @@ After EVERY task: update `docs/EXPLAINER.md`, run the relevant check, commit.
 - [x] **T-201 Test setup.** Jest + Supertest + mongodb-memory-server in `tests/setup.js`; `npm test` script.
   Done when: a trivial health test passes.
 - [x] **T-202 [CODE0] Auth and jobs tests (C2).** Human writes these with Code0.
-- [ ] **T-203 Application tests + debugging (C3).** Agent writes the application tests. Any failing test or bug found is fixed by the human with Code0 where possible; log the bug, the cause and the fix.
+- [x] **T-203 Application tests + debugging (C3).** Agent writes the application tests. Any failing test or bug found is fixed by the human with Code0 where possible; log the bug, the cause and the fix.
   Done when: `npm test` passes.
 
 **REVIEW GATE 2 — backend tests green.**
