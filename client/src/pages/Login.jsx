@@ -36,49 +36,54 @@ export default function Login() {
   };
 
   return (
-    <div className="card form-card">
-      <h1 className="page-title" style={{ marginBottom: '1rem' }}>
-        Login
-      </h1>
-      <ErrorMessage message={error} />
+    <div className="auth-wrapper">
+      <div className="card form-card">
+        <h1 className="page-title" style={{ marginBottom: '0.25rem' }}>
+          Welcome back
+        </h1>
+        <p className="form-subtitle">Sign in to manage jobs, proposals, and milestones.</p>
+        <ErrorMessage message={error} />
 
-      <form onSubmit={handleSubmit}>
-        <div className="form-group">
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            className="input"
-            value={form.email}
-            onChange={handleChange}
-            required
-          />
-          {fieldErrors.email && <span className="field-error">{fieldErrors.email}</span>}
-        </div>
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              className="input"
+              placeholder="you@example.com"
+              value={form.email}
+              onChange={handleChange}
+              required
+            />
+            {fieldErrors.email && <span className="field-error">{fieldErrors.email}</span>}
+          </div>
 
-        <div className="form-group">
-          <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            className="input"
-            value={form.password}
-            onChange={handleChange}
-            required
-          />
-          {fieldErrors.password && <span className="field-error">{fieldErrors.password}</span>}
-        </div>
+          <div className="form-group">
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              className="input"
+              placeholder="••••••••"
+              value={form.password}
+              onChange={handleChange}
+              required
+            />
+            {fieldErrors.password && <span className="field-error">{fieldErrors.password}</span>}
+          </div>
 
-        <button type="submit" className="btn btn-primary" disabled={submitting} style={{ width: '100%' }}>
-          {submitting ? 'Signing in...' : 'Login'}
-        </button>
-      </form>
+          <button type="submit" className="btn btn-primary" disabled={submitting} style={{ width: '100%' }}>
+            {submitting ? 'Signing in...' : 'Login'}
+          </button>
+        </form>
 
-      <p style={{ marginTop: '1rem', fontSize: '0.9rem', color: 'var(--muted)' }}>
-        Don&apos;t have an account? <Link to="/register">Register</Link>
-      </p>
+        <p style={{ marginTop: '1rem', fontSize: '0.9rem', color: 'var(--muted)' }}>
+          Don&apos;t have an account? <Link to="/register">Register</Link>
+        </p>
+      </div>
     </div>
   );
 }

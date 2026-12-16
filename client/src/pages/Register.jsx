@@ -41,11 +41,13 @@ export default function Register() {
   };
 
   return (
-    <div className="card form-card">
-      <h1 className="page-title" style={{ marginBottom: '1rem' }}>
-        Create Account
-      </h1>
-      <ErrorMessage message={error} />
+    <div className="auth-wrapper">
+      <div className="card form-card">
+        <h1 className="page-title" style={{ marginBottom: '0.25rem' }}>
+          Create Account
+        </h1>
+        <p className="form-subtitle">Join FreelanceHub as a client or freelancer.</p>
+        <ErrorMessage message={error} />
 
       <form onSubmit={handleSubmit}>
         <div className="form-group">
@@ -107,6 +109,7 @@ export default function Register() {
       <p style={{ marginTop: '1rem', fontSize: '0.9rem', color: 'var(--muted)' }}>
         Already have an account? <Link to="/login">Login</Link>
       </p>
+      </div>
     </div>
   );
 }
