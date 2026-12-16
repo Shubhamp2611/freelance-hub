@@ -40,7 +40,7 @@ After EVERY task: update `docs/EXPLAINER.md`, run the relevant check, commit.
 - [x] **T-302 Auth pages.** `Login`, `Register` with field errors and role selector; redirect after login.
 - [x] **T-303 Browse.** `Jobs` (search box, skill and budget filters, pagination), `JobCard`, `JobDetail` with the apply form for freelancers.
 - [x] **T-304 [CODE0] Client dashboard (C4).** `PostJob`, `EditJob`, `MyJobs` (with delete confirm), `JobApplicants` (accept/reject). Human builds at least one of these with Code0.
-- [ ] **T-305 Freelancer view and polish.** `MyApplications`, `NotFound`, loading, error and empty states everywhere, responsive check.
+- [x] **T-305 Freelancer view and polish.** `MyApplications`, `NotFound`, loading, error and empty states everywhere, responsive check.
   Done when: the full flow works in the browser for both roles.
 
 **REVIEW GATE 3 — end-to-end demo in the browser.**

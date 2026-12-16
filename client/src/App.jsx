@@ -10,14 +10,8 @@ import PostJob from './pages/PostJob';
 import EditJob from './pages/EditJob';
 import MyJobs from './pages/MyJobs';
 import JobApplicants from './pages/JobApplicants';
-
-function Placeholder({ title }) {
-  return (
-    <div className="card">
-      <h1 className="page-title">{title}</h1>
-    </div>
-  );
-}
+import MyApplications from './pages/MyApplications';
+import NotFound from './pages/NotFound';
 
 export default function App() {
   return (
@@ -66,11 +60,11 @@ export default function App() {
               path="/my-applications"
               element={
                 <ProtectedRoute role="freelancer">
-                  <Placeholder title="My Applications" />
+                  <MyApplications />
                 </ProtectedRoute>
               }
             />
-            <Route path="*" element={<Placeholder title="404 — Page Not Found" />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
       </AuthProvider>

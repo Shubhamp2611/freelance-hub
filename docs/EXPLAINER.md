@@ -256,6 +256,13 @@ Agent: add one block per file using this template.
 - Why it is written this way: Refetching `JobApplicants` after accepting automatically reflects the rejected status of all other pending applicants.
 - Check yourself: Why is the Edit button hidden on closed jobs in `MyJobs.jsx`?
 
+### client/src/pages/MyApplications.jsx & NotFound.jsx
+- Purpose: Shows a freelancer's submitted applications with job/application status badges, and renders a 404 fallback for unknown routes.
+- Key parts: `MyApplications` fetches `/api/applications/mine` with loading/error/empty states; `NotFound` links back to `/`.
+- Connects to: `App.jsx`, `ProtectedRoute.jsx`, `api/client.js`.
+- Why it is written this way: Guards `app.job` in case a job was deleted, and keeps all routes in `App.jsx` clean with no placeholder components left.
+- Check yourself: What happens when a user visits an unknown route like `/random`?
+
 ## 5. Decisions
 Record any choice made where the spec was silent.
 
