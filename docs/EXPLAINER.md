@@ -116,6 +116,41 @@ Agent: add one block per file using this template.
 - Why it is written this way: Keeps controllers free of `try/catch` boilerplate and prevents stack-trace leaks.
 - Check yourself: Why does Express require 4 parameters `(err, req, res, next)` on `errorHandler`?
 
+### server/src/models/User.js
+- Purpose: Defines the Mongoose `User` schema with bcrypt password hashing and password comparison.
+- Key parts: `name`, unique lowercase `email`, `password` (`select: false`), `role` (`client`|`freelancer`), pre-save hash hook, `comparePassword` method.
+- Connects to: `controllers/auth.controller.js`, `middleware/auth.js`, and referenced by `Job` and `Application`.
+- Why it is written this way: `select: false` prevents password hashes from leaking in normal queries; `.select('+password')` opts in only during login.
+- Check yourself: Why do we check `if (!this.isModified('password'))` in the pre-save hook?
+
+### server/src/middleware/validate.js
+- Purpose: Runs Zod schemas on `req.params`, `req.query`, and `req.body` and forwards validation errors to `errorHandler`.
+- Key parts: `validate(schemas)` factory returning Express middleware.
+- Connects to: `validators/*.schema.js`, route definitions in `routes/`, and `middleware/errorHandler.js`.
+- Why it is written this way: Centralizes request parsing/trimming so controllers receive already-validated data.
+- Check yourself: How does a Zod failure reach the client in the standard `{ success: false, message, errors }` shape?
+
+### server/src/validators/auth.schema.js
+- Purpose: Defines Zod schemas for `register` (name, email, password complexity, role) and `login`.
+- Key parts: `registerSchema`, `loginSchema`.
+- Connects to: `routes/auth.routes.js` via `validate`.
+- Why it is written this way: Keeps input rules declarative and separate from controller logic.
+- Check yourself: Why does `registerSchema` enforce at least one letter and one number in `password`?
+
+### server/src/middleware/auth.js & requireRole.js
+- Purpose: `auth` verifies the `Bearer` JWT and attaches `req.user`; `requireRole` restricts routes by user role.
+- Key parts: `auth` extracts token, calls `jwt.verify`, loads `User`; `requireRole(...roles)` checks `req.user.role` (403 on mismatch).
+- Connects to: Protected routes in `auth.routes.js`, `job.routes.js`, `application.routes.js`.
+- Why it is written this way: Separates authentication (who you are, 401) from authorization (what role you have, 403).
+- Check yourself: What is the difference between HTTP 401 and HTTP 403 here?
+
+### server/src/controllers/auth.controller.js & routes/auth.routes.js
+- Purpose: Implements `/api/auth/register`, `/api/auth/login`, and `/api/auth/me`.
+- Key parts: `signToken`, `formatUser` (strips password), `register` (201), `login` (200), `me` (200).
+- Connects to: `models/User.js`, `config/env.js`, mounted at `/api/auth` in `app.js`.
+- Why it is written this way: Thin controller using `asyncHandler` and `ApiError`; `formatUser` guarantees password is never serialized.
+- Check yourself: Why does `login` return the same generic message for both unknown email and wrong password?
+
 ## 5. Decisions
 Record any choice made where the spec was silent.
 

@@ -13,7 +13,7 @@ After EVERY task: update `docs/EXPLAINER.md`, run the relevant check, commit.
 ## Phase 1 — Backend
 - [x] **T-101 Error plumbing.** `ApiError`, `asyncHandler`, `notFound`, `errorHandler` (mapping in SPEC section 9).
   Done when: unknown route -> 404 in the standard error shape.
-- [ ] **T-102 Auth.** `User` model, `validate` middleware, `auth.schema`, register/login/me, `auth` (JWT verify) and `requireRole` middleware.
+- [x] **T-102 Auth.** `User` model, `validate` middleware, `auth.schema`, register/login/me, `auth` (JWT verify) and `requireRole` middleware.
   Done when: register, login and `/auth/me` work; password never in responses.
 - [ ] **T-103 Jobs.** `Job` model, job schemas, controller and routes: list (search, filters, pagination), mine, get, create, update, delete.
   Done when: all job endpoints behave per SPEC sections 6-7 (owner checks included).
