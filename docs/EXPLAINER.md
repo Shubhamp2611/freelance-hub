@@ -88,6 +88,34 @@ Agent: add one block per file using this template.
 - Why it is written this way: Ensures the server does not accept requests before the database is ready.
 - Check yourself: Why do we `await connectDB()` before calling `app.listen()`?
 
+### server/src/utils/ApiError.js
+- Purpose: Custom Error subclass carrying an HTTP `statusCode` and optional field-level `errors` array.
+- Key parts: `ApiError(statusCode, message, errors)` constructor with `Error.captureStackTrace`.
+- Connects to: Controllers, `middleware/notFound.js`, `middleware/auth.js`, and `middleware/errorHandler.js`.
+- Why it is written this way: Lets controllers/middleware throw or pass `next(new ApiError(403, '...'))` without duplicating response formatting.
+- Check yourself: Why extend `Error` instead of throwing plain `{ status, message }` objects?
+
+### server/src/utils/asyncHandler.js
+- Purpose: Wraps async Express route handlers so rejected promises are forwarded to `next(err)`.
+- Key parts: `asyncHandler(fn)` returning `(req, res, next) => Promise.resolve(fn(req, res, next)).catch(next)`.
+- Connects to: All async controller functions in `server/src/controllers/`.
+- Why it is written this way: Express 4 does not catch rejected promises from `async` handlers automatically.
+- Check yourself: What happens in Express 4 if an `async` controller throws without `asyncHandler`?
+
+### server/src/middleware/notFound.js
+- Purpose: Catches requests that matched no route and forwards a 404 `ApiError` to `errorHandler`.
+- Key parts: `notFound(req, res, next)` calling `next(new ApiError(404, ...))`.
+- Connects to: Mounted in `server/src/app.js` after all routes and before `errorHandler`.
+- Why it is written this way: Ensures 404 responses use the same JSON error shape as every other error.
+- Check yourself: Why must `notFound` be registered after all API routes?
+
+### server/src/middleware/errorHandler.js
+- Purpose: Central Express error middleware converting known error types into the standard JSON error shape.
+- Key parts: Maps `ApiError`, `ZodError`, Mongoose `ValidationError`/`CastError`, Mongo `11000` duplicate key, JWT errors, and unknown 500s.
+- Connects to: Mounted last in `server/src/app.js` (4-arg `(err, req, res, next)` signature).
+- Why it is written this way: Keeps controllers free of `try/catch` boilerplate and prevents stack-trace leaks.
+- Check yourself: Why does Express require 4 parameters `(err, req, res, next)` on `errorHandler`?
+
 ## 5. Decisions
 Record any choice made where the spec was silent.
 

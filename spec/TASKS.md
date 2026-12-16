@@ -11,7 +11,7 @@ After EVERY task: update `docs/EXPLAINER.md`, run the relevant check, commit.
   Done when: `GET /api/health` returns `{success:true}` and the DB connects.
 
 ## Phase 1 — Backend
-- [ ] **T-101 Error plumbing.** `ApiError`, `asyncHandler`, `notFound`, `errorHandler` (mapping in SPEC section 9).
+- [x] **T-101 Error plumbing.** `ApiError`, `asyncHandler`, `notFound`, `errorHandler` (mapping in SPEC section 9).
   Done when: unknown route -> 404 in the standard error shape.
 - [ ] **T-102 Auth.** `User` model, `validate` middleware, `auth.schema`, register/login/me, `auth` (JWT verify) and `requireRole` middleware.
   Done when: register, login and `/auth/me` work; password never in responses.
