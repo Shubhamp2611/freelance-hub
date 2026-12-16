@@ -207,6 +207,13 @@ Agent: add one block per file using this template.
 - Why it is written this way: Tests run fast and deterministically without touching a live Atlas/local database.
 - Check yourself: Why do we clear collections in `afterEach` instead of restarting MongoMemoryServer before every test?
 
+### server/tests/auth.test.js & server/tests/jobs.test.js
+- Purpose: Integration test suites covering authentication and job CRUD/search/ownership endpoints.
+- Key parts: Tests register/login/me, 409 duplicate email, 400 validation, 401 unauthorized, 403 role/owner checks, search/filters/pagination, closed-job rules, and cascade deletion.
+- Connects to: `tests/setup.js`, `src/app.js`, `src/models/Job.js`, `src/models/Application.js`.
+- Why it is written this way: Uses Supertest against `app` directly (no bound port) with `setup.js` managing the in-memory DB.
+- Check yourself: Why did `tests/setup.js` need to set `JWT_SECRET` at module top-level instead of inside `beforeAll`?
+
 ## 5. Decisions
 Record any choice made where the spec was silent.
 
