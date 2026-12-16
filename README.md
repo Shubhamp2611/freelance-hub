@@ -72,8 +72,12 @@ Express 4 App (helmet, cors, morgan, express.json)
   ```
 
 ## Screenshots / Demo
-- Live Demo / Video: `<!-- Add demo link here -->`
-- Screenshots: `<!-- Add screenshots here -->`
+- **Browse Jobs (Main Page):**
+  ![Browse Jobs](docs/screenshots/01-main.png)
+- **Login Page:**
+  ![Login](docs/screenshots/02-login.png)
+- **Register Page:**
+  ![Register](docs/screenshots/03-register.png)
 
 ## AI Development Experience
 FreelanceHub was built spec-first using [spec/SPEC.md](spec/SPEC.md) and [spec/TASKS.md](spec/TASKS.md), with per-file architecture notes maintained in [docs/EXPLAINER.md](docs/EXPLAINER.md) and manual verification tracked in [docs/TESTING.md](docs/TESTING.md).
