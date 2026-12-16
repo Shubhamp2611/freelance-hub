@@ -15,7 +15,7 @@ After EVERY task: update `docs/EXPLAINER.md`, run the relevant check, commit.
   Done when: unknown route -> 404 in the standard error shape.
 - [x] **T-102 Auth.** `User` model, `validate` middleware, `auth.schema`, register/login/me, `auth` (JWT verify) and `requireRole` middleware.
   Done when: register, login and `/auth/me` work; password never in responses.
-- [ ] **T-103 Jobs.** `Job` model, job schemas, controller and routes: list (search, filters, pagination), mine, get, create, update, delete.
+- [x] **T-103 Jobs.** `Job` model, job schemas, controller and routes: list (search, filters, pagination), mine, get, create, update, delete.
   Done when: all job endpoints behave per SPEC sections 6-7 (owner checks included).
 - [ ] **T-104 [CODE0] Apply to a job (C1).** `Application` model, schema, `POST /jobs/:id/applications` with the unique-index duplicate handling and closed-job rule.
   Human does it with Code0. Agent: add a suggested prompt in `CODE0_LOG.md`, then stop.

@@ -151,6 +151,27 @@ Agent: add one block per file using this template.
 - Why it is written this way: Thin controller using `asyncHandler` and `ApiError`; `formatUser` guarantees password is never serialized.
 - Check yourself: Why does `login` return the same generic message for both unknown email and wrong password?
 
+### server/src/models/Job.js
+- Purpose: Defines the Mongoose `Job` schema with a text index on `title` and `description`.
+- Key parts: `title`, `description`, `budget`, `skills` (max 10 items), `status` (`open`|`closed`), `client` ref to `User`, text index.
+- Connects to: `controllers/job.controller.js`, referenced by `Application`.
+- Why it is written this way: Text index enables MongoDB `$text` search without an external search engine.
+- Check yourself: Why is `status` indexed/filtered to `'open'` by default in `GET /api/jobs`?
+
+### server/src/validators/job.schema.js
+- Purpose: Zod validation schemas for job creation, updates, ID params, and list query filters/pagination.
+- Key parts: `objectId` regex validator, `createJobSchema`, `updateJobSchema`, `jobIdParamSchema`, `listJobsSchema`.
+- Connects to: `routes/job.routes.js` via `validate`.
+- Why it is written this way: `z.coerce.number()` converts query string numbers (`page`, `limit`, `minBudget`, `maxBudget`) and rejects invalid ObjectIds with 400.
+- Check yourself: What status code does an invalid Mongo ObjectId in `:id` return, and why?
+
+### server/src/controllers/job.controller.js & routes/job.routes.js
+- Purpose: Implements job listing (search, skill/budget filters, pagination), client's own jobs, detail, create, owner-only update (open only), and delete.
+- Key parts: `listJobs`, `getMyJobs`, `getJob`, `createJob`, `updateJob`, `deleteJob`. `/mine` is defined before `/:id`.
+- Connects to: `models/Job.js`, `middleware/auth.js`, `middleware/requireRole.js`, mounted at `/api/jobs` in `app.js`.
+- Why it is written this way: `/mine` must precede `/:id` so Express does not treat `"mine"` as a job ID and fail ObjectId validation.
+- Check yourself: What happens if `/jobs/:id` is registered before `/jobs/mine`?
+
 ## 5. Decisions
 Record any choice made where the spec was silent.
 
