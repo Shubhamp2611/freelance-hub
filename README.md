@@ -37,6 +37,7 @@ Express 4 App (helmet, cors, morgan, express.json)
    cd server
    cp .env.example .env
    # Edit server/.env and set MONGODB_URI and JWT_SECRET
+   # (Windows tip: if port 5000 gives EACCES, set PORT=5001 here and VITE_API_URL=http://localhost:5001/api in client/.env)
    npm install
    ```
 3. **Frontend environment & install**
