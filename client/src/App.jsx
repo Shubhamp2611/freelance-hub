@@ -18,9 +18,10 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <Navbar />
-        <main className="container main-content">
-          <Routes>
+        <div className="app-shell">
+          <Navbar />
+          <main className="container main-content">
+            <Routes>
             <Route path="/" element={<Jobs />} />
             <Route path="/jobs/:id" element={<JobDetail />} />
             <Route path="/login" element={<Login />} />
@@ -76,6 +77,10 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
+        <footer className="footer">
+          <div className="container">FreelanceHub &middot; Lightweight MERN Job Marketplace</div>
+        </footer>
+        </div>
       </AuthProvider>
     </BrowserRouter>
   );

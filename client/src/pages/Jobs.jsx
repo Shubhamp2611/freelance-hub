@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import api, { getApiError } from '../api/client';
+import { useAuth } from '../context/AuthContext';
 import JobCard from '../components/JobCard';
 import Loader from '../components/Loader';
 import ErrorMessage from '../components/ErrorMessage';
@@ -12,6 +14,7 @@ const INITIAL_FILTERS = {
 };
 
 export default function Jobs() {
+  const { user } = useAuth();
   const [filters, setFilters] = useState(INITIAL_FILTERS);
   const [applied, setApplied] = useState(INITIAL_FILTERS);
   const [page, setPage] = useState(1);
@@ -62,11 +65,25 @@ export default function Jobs() {
 
   return (
     <div>
-      <div className="page-header">
-        <h1 className="page-title">Browse Open Jobs</h1>
-      </div>
+      <section className="hero-banner">
+        <div>
+          <h1>Find Quality Freelance Work</h1>
+          <p>
+            Browse open projects, submit transparent bids, and track milestone-backed delivery.
+          </p>
+        </div>
+        {user?.role === 'client' ? (
+          <Link to="/post-job" className="btn btn-light">
+            + Post a Job
+          </Link>
+        ) : !user ? (
+          <Link to="/register" className="btn btn-light">
+            Get Started
+          </Link>
+        ) : null}
+      </section>
 
-      <form className="filters-bar" onSubmit={handleSearch}>
+      <form className="filters-panel filters-bar" onSubmit={handleSearch}>
         <input
           name="search"
           type="text"

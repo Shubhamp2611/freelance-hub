@@ -5,7 +5,7 @@ export default function JobCard({ job }) {
     job.description.length > 130 ? `${job.description.slice(0, 130)}...` : job.description;
 
   return (
-    <article className="card stack" style={{ justifyContent: 'space-between' }}>
+    <article className="card card-interactive stack" style={{ justifyContent: 'space-between' }}>
       <div>
         <div className="meta-row" style={{ marginBottom: '0.5rem' }}>
           <span className={`badge badge-${job.status}`}>{job.status}</span>
