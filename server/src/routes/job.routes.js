@@ -17,7 +17,7 @@ const {
   updateJob,
   deleteJob,
 } = require('../controllers/job.controller');
-const { applyToJob } = require('../controllers/application.controller');
+const { applyToJob, getJobApplications } = require('../controllers/application.controller');
 
 const router = express.Router();
 
@@ -28,5 +28,6 @@ router.post('/', auth, requireRole('client'), validate(createJobSchema), createJ
 router.put('/:id', auth, requireRole('client'), validate(updateJobSchema), updateJob);
 router.delete('/:id', auth, requireRole('client'), validate(jobIdParamSchema), deleteJob);
 router.post('/:id/applications', auth, requireRole('freelancer'), validate(applyToJobSchema), applyToJob);
+router.get('/:id/applications', auth, requireRole('client'), validate(jobIdParamSchema), getJobApplications);
 
 module.exports = router;

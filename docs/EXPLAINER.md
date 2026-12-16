@@ -186,6 +186,13 @@ Agent: add one block per file using this template.
 - Why it is written this way: Keeps duplicate-check error handling in `errorHandler` instead of duplicating `try/catch` in the controller.
 - Check yourself: What HTTP status codes can `POST /api/jobs/:id/applications` return and why?
 
+### server/src/routes/application.routes.js & updated application.controller.js
+- Purpose: Manages viewing job applicants (owner client), viewing own applications (freelancer), and accepting/rejecting applications.
+- Key parts: `getJobApplications`, `getMyApplications`, `updateApplicationStatus` (accept closes job and rejects other pending applications; already-decided returns 400).
+- Connects to: `models/Application.js`, `models/Job.js`, `routes/job.routes.js`, mounted at `/api/applications` in `app.js`.
+- Why it is written this way: Enforces job ownership (`job.client === req.user._id`) on both viewing applicants and changing status, and keeps state transitions consistent.
+- Check yourself: Why do we check `application.status !== 'pending'` before allowing accept/reject?
+
 ## 5. Decisions
 Record any choice made where the spec was silent.
 

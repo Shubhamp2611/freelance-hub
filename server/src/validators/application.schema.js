@@ -14,6 +14,16 @@ const applyToJobSchema = {
   }),
 };
 
+const updateApplicationStatusSchema = {
+  params: z.object({ id: objectId }),
+  body: z.object({
+    status: z.enum(['accepted', 'rejected'], {
+      errorMap: () => ({ message: 'Status must be accepted or rejected' }),
+    }),
+  }),
+};
+
 module.exports = {
   applyToJobSchema,
+  updateApplicationStatusSchema,
 };
