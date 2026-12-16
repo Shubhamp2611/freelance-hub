@@ -21,7 +21,7 @@ After EVERY task: update `docs/EXPLAINER.md`, run the relevant check, commit.
   Human does it with Code0. Agent: add a suggested prompt in `CODE0_LOG.md`, then stop.
 - [x] **T-105 Application management.** `GET /jobs/:id/applications`, `GET /applications/mine`, `PATCH /applications/:id/status` including the accept rule (close job, reject the others).
   Done when: business rule 4 is verified manually.
-- [ ] **T-106 Seed script.** `seed/seed.js` creates 2 clients, 3 freelancers, 8 jobs, a few applications. Prints demo logins.
+- [x] **T-106 Seed script.** `seed/seed.js` creates 2 clients, 3 freelancers, 8 jobs, a few applications. Prints demo logins.
   Done when: `npm run seed` runs twice without crashing (it clears old data first).
 
 **REVIEW GATE 1 — backend.** Human tests every endpoint (Thunder Client/Postman) and reads the backend part of EXPLAINER.

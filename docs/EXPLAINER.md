@@ -193,6 +193,13 @@ Agent: add one block per file using this template.
 - Why it is written this way: Enforces job ownership (`job.client === req.user._id`) on both viewing applicants and changing status, and keeps state transitions consistent.
 - Check yourself: Why do we check `application.status !== 'pending'` before allowing accept/reject?
 
+### server/seed/seed.js
+- Purpose: Populates MongoDB with demo data (2 clients, 3 freelancers, 8 jobs, 5 applications) idempotently.
+- Key parts: Clears `Application`, `Job`, `User` first; uses `User.create` so the bcrypt pre-save hook hashes passwords; prints demo logins.
+- Connects to: `config/db.js`, `models/User.js`, `models/Job.js`, `models/Application.js`.
+- Why it is written this way: `User.create` triggers Mongoose `pre('save')` hooks (unlike `insertMany`), and clearing first makes `npm run seed` safe to re-run.
+- Check yourself: Why would `User.insertMany` break login for seeded users?
+
 ## 5. Decisions
 Record any choice made where the spec was silent.
 
