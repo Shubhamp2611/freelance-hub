@@ -30,6 +30,27 @@ Browser (React) --axios--> Express app --> middleware chain --> controller --> M
 ## 4. Per-file notes
 Agent: add one block per file using this template.
 
+### .gitignore
+- Purpose: Prevents `node_modules/`, `.env`, `dist/`, `coverage/`, and `.DS_Store` from being committed to git.
+- Key parts: Ignore patterns for dependencies, secrets, and build output.
+- Connects to: Git version control across the whole repository.
+- Why it is written this way: Keeps secrets (`.env`) and generated/heavy folders out of the repo.
+- Check yourself: Why is `.env` ignored while `.env.example` is committed?
+
+### server/package.json
+- Purpose: Defines the backend Node/Express package, scripts (`start`, `dev`, `seed`, `test`), and dependencies from SPEC section 3.
+- Key parts: CommonJS entry `src/server.js`, runtime deps (`express`, `mongoose`, `zod`, `jsonwebtoken`, `bcryptjs`, etc.), dev deps (`nodemon`, `jest`, `supertest`, `mongodb-memory-server`).
+- Connects to: `server/src/server.js`, `server/seed/seed.js`, `server/tests/`.
+- Why it is written this way: Matches SPEC section 3 exactly without extra libraries.
+- Check yourself: What is the difference between `dependencies` and `devDependencies` here?
+
+### client/package.json & client/vite.config.js
+- Purpose: Defines the React 18 + Vite frontend package and dev server configuration on port 5173.
+- Key parts: ES module setup (`"type": "module"`), `react`, `react-dom`, `react-router-dom`, `axios`, and `@vitejs/plugin-react`.
+- Connects to: `client/index.html`, `client/src/main.jsx`.
+- Why it is written this way: Vite gives fast HMR and ES module support out of the box without CRA bloat.
+- Check yourself: Why does `client/package.json` use `"type": "module"` while `server/package.json` uses CommonJS?
+
 ```
 ### path/to/file.js
 - Purpose: one sentence
