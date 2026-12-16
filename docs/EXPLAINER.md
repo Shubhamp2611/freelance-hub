@@ -221,6 +221,20 @@ Agent: add one block per file using this template.
 - Why it is written this way: Calls `await Application.init()` in `beforeEach` so the unique compound index `{ job: 1, freelancer: 1 }` is active before duplicate-key tests run.
 - Check yourself: Why might a duplicate-key test fail to return 409 if `Application.init()` hasn't finished creating indexes?
 
+### client/src/api/client.js
+- Purpose: Configures the shared Axios instance with `Bearer` token injection, 401 auto-logout, and field-error extraction.
+- Key parts: `api` instance, request interceptor (`Authorization`), response interceptor (401 -> `onUnauthorized`), `getApiError(err)`.
+- Connects to: `context/AuthContext.jsx` and all data-fetching pages.
+- Why it is written this way: Centralizes auth headers and API error parsing so every page handles validation errors uniformly.
+- Check yourself: How does a 401 response from the backend log the user out in React?
+
+### client/src/context/AuthContext.jsx & components/ProtectedRoute.jsx
+- Purpose: Manages global auth state (`user`, `token`, `loading`, `login`, `register`, `logout`) and guards role-restricted routes.
+- Key parts: `AuthProvider` hydrates user via `/auth/me` on mount; `ProtectedRoute` redirects unauthenticated or wrong-role users.
+- Connects to: `App.jsx`, `Navbar.jsx`, `Login.jsx`, `Register.jsx`.
+- Why it is written this way: Prevents flashing protected pages before `/auth/me` resolves by checking `loading` first.
+- Check yourself: What is the security trade-off of storing the JWT in `localStorage`?
+
 ## 5. Decisions
 Record any choice made where the spec was silent.
 

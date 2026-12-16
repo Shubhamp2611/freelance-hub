@@ -36,7 +36,7 @@ After EVERY task: update `docs/EXPLAINER.md`, run the relevant check, commit.
 **REVIEW GATE 2 — backend tests green.**
 
 ## Phase 3 — Frontend
-- [ ] **T-301 App shell.** `api/client.js`, `AuthContext`, `ProtectedRoute`, router in `App.jsx`, `Navbar`, `Loader`, `ErrorMessage`, base styles.
+- [x] **T-301 App shell.** `api/client.js`, `AuthContext`, `ProtectedRoute`, router in `App.jsx`, `Navbar`, `Loader`, `ErrorMessage`, base styles.
 - [ ] **T-302 Auth pages.** `Login`, `Register` with field errors and role selector; redirect after login.
 - [ ] **T-303 Browse.** `Jobs` (search box, skill and budget filters, pagination), `JobCard`, `JobDetail` with the apply form for freelancers.
 - [ ] **T-304 [CODE0] Client dashboard (C4).** `PostJob`, `EditJob`, `MyJobs` (with delete confirm), `JobApplicants` (accept/reject). Human builds at least one of these with Code0.

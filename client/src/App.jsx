@@ -1,8 +1,71 @@
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import Navbar from './components/Navbar';
+import ProtectedRoute from './components/ProtectedRoute';
+
+function Placeholder({ title }) {
+  return (
+    <div className="card">
+      <h1 className="page-title">{title}</h1>
+    </div>
+  );
+}
+
 export default function App() {
   return (
-    <main>
-      <h1>FreelanceHub</h1>
-      <p>Marketplace scaffold ready.</p>
-    </main>
+    <BrowserRouter>
+      <AuthProvider>
+        <Navbar />
+        <main className="container main-content">
+          <Routes>
+            <Route path="/" element={<Placeholder title="Browse Jobs" />} />
+            <Route path="/jobs/:id" element={<Placeholder title="Job Detail" />} />
+            <Route path="/login" element={<Placeholder title="Login" />} />
+            <Route path="/register" element={<Placeholder title="Register" />} />
+            <Route
+              path="/post-job"
+              element={
+                <ProtectedRoute role="client">
+                  <Placeholder title="Post Job" />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/jobs/:id/edit"
+              element={
+                <ProtectedRoute role="client">
+                  <Placeholder title="Edit Job" />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/my-jobs"
+              element={
+                <ProtectedRoute role="client">
+                  <Placeholder title="My Jobs" />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/my-jobs/:id/applicants"
+              element={
+                <ProtectedRoute role="client">
+                  <Placeholder title="Job Applicants" />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/my-applications"
+              element={
+                <ProtectedRoute role="freelancer">
+                  <Placeholder title="My Applications" />
+                </ProtectedRoute>
+              }
+            />
+            <Route path="*" element={<Placeholder title="404 — Page Not Found" />} />
+          </Routes>
+        </main>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
