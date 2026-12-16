@@ -46,7 +46,7 @@ After EVERY task: update `docs/EXPLAINER.md`, run the relevant check, commit.
 **REVIEW GATE 3 — end-to-end demo in the browser.**
 
 ## Phase 4 — Quality and submission
-- [ ] **T-401 [CODE0] Refactor (C5).** Extract repeated logic (e.g. an ownership-check helper, a pagination helper). Tests must still pass.
+- [x] **T-401 [CODE0] Refactor (C5).** Extract repeated logic (e.g. an ownership-check helper, a pagination helper). Tests must still pass.
 - [ ] **T-402 Manual testing.** Agent creates `docs/TESTING.md` with a table from SPEC section 12 (steps, expected, result). Human fills the results.
 - [ ] **T-403 README.** Sections required by the email: project name and description, features, technologies, architecture (diagram), setup, how to run, screenshots or demo link, AI development experience, 3-5 Code0 tasks, known limitations (SPEC section 13). Leave screenshot and demo link placeholders for the human. Do not invent Code0 content; link to `docs/CODE0_LOG.md`.
 - [ ] **T-404 Finalize EXPLAINER.** Complete the request-flow walkthroughs, decisions and self-test questions.

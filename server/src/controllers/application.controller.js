@@ -2,6 +2,7 @@ const Job = require('../models/Job');
 const Application = require('../models/Application');
 const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
+const { findOwnedJob } = require('../utils/ownership');
 
 const applyToJob = asyncHandler(async (req, res) => {
   const job = await Job.findById(req.params.id);
@@ -23,13 +24,11 @@ const applyToJob = asyncHandler(async (req, res) => {
 });
 
 const getJobApplications = asyncHandler(async (req, res) => {
-  const job = await Job.findById(req.params.id);
-  if (!job) {
-    throw new ApiError(404, 'Job not found');
-  }
-  if (job.client.toString() !== req.user._id.toString()) {
-    throw new ApiError(403, 'Forbidden: only the job owner can view applicants');
-  }
+  const job = await findOwnedJob(
+    req.params.id,
+    req.user._id,
+    'Forbidden: only the job owner can view applicants'
+  );
 
   const applications = await Application.find({ job: job._id })
     .populate('freelancer', 'name email')
@@ -52,13 +51,11 @@ const updateApplicationStatus = asyncHandler(async (req, res) => {
     throw new ApiError(404, 'Application not found');
   }
 
-  const job = await Job.findById(application.job);
-  if (!job) {
-    throw new ApiError(404, 'Job not found');
-  }
-  if (job.client.toString() !== req.user._id.toString()) {
-    throw new ApiError(403, 'Forbidden: only the job owner can update application status');
-  }
+  const job = await findOwnedJob(
+    application.job,
+    req.user._id,
+    'Forbidden: only the job owner can update application status'
+  );
   if (application.status !== 'pending') {
     throw new ApiError(400, 'Application has already been decided');
   }

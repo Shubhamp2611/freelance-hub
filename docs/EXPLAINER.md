@@ -263,6 +263,13 @@ Agent: add one block per file using this template.
 - Why it is written this way: Guards `app.job` in case a job was deleted, and keeps all routes in `App.jsx` clean with no placeholder components left.
 - Check yourself: What happens when a user visits an unknown route like `/random`?
 
+### server/src/utils/ownership.js & server/src/utils/pagination.js
+- Purpose: Extracts repeated job-ownership checks (`findOwnedJob`) and pagination math (`getPagination`, `formatPagination`) out of controllers.
+- Key parts: `findOwnedJob(jobId, userId, message)` throws 404/403; `getPagination(page, limit)` and `formatPagination(page, limit, total)`.
+- Connects to: `controllers/job.controller.js`, `controllers/application.controller.js`.
+- Why it is written this way: Eliminates duplicated 404/403 boilerplate across 4 controller handlers without changing API behavior.
+- Check yourself: Which 4 endpoints call `findOwnedJob`?
+
 ## 5. Decisions
 Record any choice made where the spec was silent.
 
