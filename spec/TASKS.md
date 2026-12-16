@@ -27,7 +27,7 @@ After EVERY task: update `docs/EXPLAINER.md`, run the relevant check, commit.
 **REVIEW GATE 1 — backend.** Human tests every endpoint (Thunder Client/Postman) and reads the backend part of EXPLAINER.
 
 ## Phase 2 — Automated tests
-- [ ] **T-201 Test setup.** Jest + Supertest + mongodb-memory-server in `tests/setup.js`; `npm test` script.
+- [x] **T-201 Test setup.** Jest + Supertest + mongodb-memory-server in `tests/setup.js`; `npm test` script.
   Done when: a trivial health test passes.
 - [ ] **T-202 [CODE0] Auth and jobs tests (C2).** Human writes these with Code0.
 - [ ] **T-203 Application tests + debugging (C3).** Agent writes the application tests. Any failing test or bug found is fixed by the human with Code0 where possible; log the bug, the cause and the fix.

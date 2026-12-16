@@ -200,6 +200,13 @@ Agent: add one block per file using this template.
 - Why it is written this way: `User.create` triggers Mongoose `pre('save')` hooks (unlike `insertMany`), and clearing first makes `npm run seed` safe to re-run.
 - Check yourself: Why would `User.insertMany` break login for seeded users?
 
+### server/tests/setup.js
+- Purpose: Manages an in-memory MongoDB instance (`mongodb-memory-server`) for isolated Jest integration tests.
+- Key parts: `beforeAll` starts MongoMemoryServer and connects Mongoose; `afterEach` clears all collections; `afterAll` disconnects and stops MongoMemoryServer.
+- Connects to: Required by `tests/health.test.js`, `tests/auth.test.js`, `tests/jobs.test.js`, `tests/applications.test.js`.
+- Why it is written this way: Tests run fast and deterministically without touching a live Atlas/local database.
+- Check yourself: Why do we clear collections in `afterEach` instead of restarting MongoMemoryServer before every test?
+
 ## 5. Decisions
 Record any choice made where the spec was silent.
 
