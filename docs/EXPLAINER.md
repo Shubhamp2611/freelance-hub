@@ -60,6 +60,34 @@ Agent: add one block per file using this template.
 - Check yourself: 2 questions you should be able to answer
 ```
 
+### server/src/config/env.js
+- Purpose: Loads `.env` via `dotenv` and exports typed/defaulted configuration values.
+- Key parts: `env` object with `port`, `mongodbUri`, `jwtSecret`, `jwtExpiresIn`, `clientUrl`, `nodeEnv`.
+- Connects to: `server/src/config/db.js`, `server/src/app.js`, `server/src/server.js`.
+- Why it is written this way: Centralizes `process.env` reads so missing or defaulted config is handled in one place rather than scattered across files.
+- Check yourself: Why shouldn't `env.js` throw at import time if `MONGODB_URI` is missing?
+
+### server/src/config/db.js
+- Purpose: Connects Mongoose to MongoDB using `env.mongodbUri`.
+- Key parts: `connectDB()` async function that validates `env.mongodbUri` and calls `mongoose.connect`.
+- Connects to: `server/src/config/env.js`, called by `server/src/server.js`.
+- Why it is written this way: Isolates database connection logic so tests can connect to `mongodb-memory-server` instead of `server.js`.
+- Check yourself: What happens if `MONGODB_URI` is empty when `connectDB()` is called?
+
+### server/src/app.js
+- Purpose: Configures the Express application (security headers, CORS, logging, JSON parsing, and routes) without starting the HTTP listener.
+- Key parts: `helmet()`, `cors({ origin: env.clientUrl })`, `morgan('dev')` (skipped in `test`), `express.json()`, and `GET /api/health`.
+- Connects to: `server/src/config/env.js`, imported by `server/src/server.js` and Supertest in `server/tests/`.
+- Why it is written this way: Separating `app.js` from `server.js` lets Supertest import `app` directly without binding a port or connecting to the production DB.
+- Check yourself: Why is `morgan` disabled when `NODE_ENV === 'test'`?
+
+### server/src/server.js
+- Purpose: Application entry point that connects to MongoDB and starts listening on `env.port`.
+- Key parts: `startServer()` calls `await connectDB()` before `app.listen(...)`, exiting with code 1 on failure.
+- Connects to: `server/src/app.js`, `server/src/config/db.js`, `server/src/config/env.js`.
+- Why it is written this way: Ensures the server does not accept requests before the database is ready.
+- Check yourself: Why do we `await connectDB()` before calling `app.listen()`?
+
 ## 5. Decisions
 Record any choice made where the spec was silent.
 

@@ -7,7 +7,7 @@ After EVERY task: update `docs/EXPLAINER.md`, run the relevant check, commit.
 ## Phase 0 — Setup
 - [x] **T-001 Scaffold.** Create folders from SPEC section 4, `.gitignore` (node_modules, .env, dist), root `README.md` skeleton (headings only), `server/` with `npm init` and dependencies, `client/` via Vite React template with react-router-dom and axios.
   Done when: `npm install` works in both, `client` dev server starts.
-- [ ] **T-002 Server foundation.** `config/env.js`, `config/db.js`, `app.js` (helmet, cors with CLIENT_URL, morgan, express.json), `server.js`, `GET /api/health`.
+- [x] **T-002 Server foundation.** `config/env.js`, `config/db.js`, `app.js` (helmet, cors with CLIENT_URL, morgan, express.json), `server.js`, `GET /api/health`.
   Done when: `GET /api/health` returns `{success:true}` and the DB connects.
 
 ## Phase 1 — Backend
