@@ -270,6 +270,20 @@ Agent: add one block per file using this template.
 - Why it is written this way: Eliminates duplicated 404/403 boilerplate across 4 controller handlers without changing API behavior.
 - Check yourself: Which 4 endpoints call `findOwnedJob`?
 
+### server/src/models/Milestone.js, milestone.controller.js & routes/milestone.routes.js
+- Purpose: Adds project milestones (task checklist) and simulated payment release for accepted jobs.
+- Key parts: `getJobMilestones` (owner client or accepted freelancer only), `createMilestone` (owner client after accepting a freelancer), `completeMilestone` (accepted freelancer marks `pending` -> `completed`), `payMilestone` (owner client releases simulated payment `completed` -> `paid`).
+- Connects to: `models/Job.js`, `models/Application.js`, `utils/ownership.js`, `routes/job.routes.js`, `app.js`.
+- Why it is written this way: Enforces strict state transitions (`pending -> completed -> paid`) and dual-role authorization so neither party can bypass the other.
+- Check yourself: Why does `createMilestone` require an accepted application on the job first?
+
+### client/src/pages/JobMilestones.jsx
+- Purpose: Renders the milestone task checklist and simulated payment summary (`Total`, `Paid`, `Remaining`) for a job's client or accepted freelancer.
+- Key parts: Client form to add milestones, `Mark Completed` action for freelancers, `Release Payment` action for clients.
+- Connects to: `MyJobs.jsx`, `MyApplications.jsx`, `App.jsx`, `api/client.js`.
+- Why it is written this way: Shares one route `/jobs/:id/milestones` with role-specific action buttons while the backend enforces ownership.
+- Check yourself: What happens if a freelancer who was NOT accepted visits `/jobs/:id/milestones`?
+
 ## 5. Decisions
 - **Axios 401 handling without hard reload**: `api/client.js` registers an `onUnauthorized` callback from `AuthContext` so a `401` response clears React auth state cleanly instead of calling `window.location.href`.
 - **Cascade delete guard in `job.controller.js`**: Uses `mongoose.models.Application` so `deleteJob` deletes related applications without circular model imports.

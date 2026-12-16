@@ -74,6 +74,14 @@ export default function MyApplications() {
               <p style={{ whiteSpace: 'pre-wrap', color: 'var(--muted)', fontSize: '0.92rem' }}>
                 {app.proposal}
               </p>
+
+              {app.status === 'accepted' && app.job && (
+                <div className="actions-row">
+                  <Link to={`/jobs/${app.job._id}/milestones`} className="btn btn-sm btn-primary">
+                    Milestones &amp; Payments
+                  </Link>
+                </div>
+              )}
             </article>
           ))}
         </div>

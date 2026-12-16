@@ -79,6 +79,11 @@ export default function MyJobs() {
                 <Link to={`/my-jobs/${job._id}/applicants`} className="btn btn-sm btn-primary">
                   View Applicants
                 </Link>
+                {job.status === 'closed' && (
+                  <Link to={`/jobs/${job._id}/milestones`} className="btn btn-sm btn-success">
+                    Milestones &amp; Payments
+                  </Link>
+                )}
                 {job.status === 'open' && (
                   <Link to={`/jobs/${job._id}/edit`} className="btn btn-sm btn-outline">
                     Edit

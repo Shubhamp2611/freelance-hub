@@ -3,6 +3,7 @@ const connectDB = require('../src/config/db');
 const User = require('../src/models/User');
 const Job = require('../src/models/Job');
 const Application = require('../src/models/Application');
+const Milestone = require('../src/models/Milestone');
 
 const DEMO_PASSWORD = 'Password123';
 
@@ -10,6 +11,7 @@ async function seed() {
   await connectDB();
 
   try {
+    await Milestone.deleteMany({});
     await Application.deleteMany({});
     await Job.deleteMany({});
     await User.deleteMany({});
@@ -124,6 +126,22 @@ async function seed() {
         proposal: 'Happy to build this portfolio site using React 18 and modern responsive CSS.',
         bidAmount: 500,
         status: 'rejected',
+      },
+    ]);
+
+    await Milestone.create([
+      {
+        job: jobs[7]._id,
+        title: 'Design & Layout Setup',
+        amount: 240,
+        status: 'paid',
+        paidAt: new Date(),
+      },
+      {
+        job: jobs[7]._id,
+        title: 'Contact Form Validation & Responsive Polish',
+        amount: 240,
+        status: 'completed',
       },
     ]);
 

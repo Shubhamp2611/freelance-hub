@@ -11,6 +11,7 @@ import EditJob from './pages/EditJob';
 import MyJobs from './pages/MyJobs';
 import JobApplicants from './pages/JobApplicants';
 import MyApplications from './pages/MyApplications';
+import JobMilestones from './pages/JobMilestones';
 import NotFound from './pages/NotFound';
 
 export default function App() {
@@ -61,6 +62,14 @@ export default function App() {
               element={
                 <ProtectedRoute role="freelancer">
                   <MyApplications />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/jobs/:id/milestones"
+              element={
+                <ProtectedRoute>
+                  <JobMilestones />
                 </ProtectedRoute>
               }
             />

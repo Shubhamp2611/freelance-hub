@@ -6,8 +6,8 @@ Small clients struggle to find freelancers, and freelancers struggle to find gen
 Roles: `client`, `freelancer` (chosen at registration, cannot be changed).
 
 ## 2. Scope
-**In:** auth with roles, job CRUD, job search/filter/pagination, applications, accept/reject, validation, error handling, tests, seed data.
-**Out (do not build):** payments, chat, file uploads, admin panel, email, reviews, profile pages, refresh tokens.
+**In:** auth with roles, job CRUD, job search/filter/pagination, applications, accept/reject, job milestones & simulated payment release, validation, error handling, tests, seed data.
+**Out (do not build):** real payment gateways (Stripe/Razorpay), chat, file uploads, admin panel, email, reviews, profile pages, refresh tokens.
 
 ## 3. Tech stack
 - MongoDB (Atlas free tier or local) with Mongoose 8

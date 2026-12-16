@@ -6,6 +6,7 @@ A lightweight MERN-stack job marketplace where **clients** post jobs and review 
 - **Role-based Auth**: Register and log in as `client` or `freelancer` with bcrypt-hashed passwords and 7-day JWT authentication.
 - **Job Marketplace**: Clients can create, edit (while open), and delete jobs (cascading to applications). Public browsing with MongoDB text search, skill filter, budget range filter, and pagination.
 - **Applications & Hiring Flow**: Freelancers submit proposals with bid amounts (one application per job enforced by a unique compound index; closed jobs rejected). Clients review applicants and accept or reject—accepting closes the job and automatically rejects other pending applications.
+- **Milestones & Simulated Payments**: After accepting a freelancer, clients can break work into milestones/tasks. Accepted freelancers mark milestones completed, and clients release simulated escrow payments (`pending` → `completed` → `paid`) with live totals.
 - **Validation & Error Handling**: Zod request validation with field-level errors and centralized Mongoose/JWT/API error mapping.
 
 ## Technologies
@@ -23,6 +24,7 @@ Express 4 App (helmet, cors, morgan, express.json)
    ├── /api/auth          (validate -> auth.controller -> User)
    ├── /api/jobs          (validate -> auth/requireRole -> job.controller -> Job)
    ├── /api/applications  (validate -> auth/requireRole -> application.controller -> Application)
+   ├── /api/milestones    (validate -> auth/requireRole -> milestone.controller -> Milestone)
    └── notFound -> errorHandler (ApiError, Zod, Mongoose, JWT -> standard JSON error)
 ```
 

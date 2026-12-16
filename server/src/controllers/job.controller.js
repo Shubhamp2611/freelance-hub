@@ -76,6 +76,9 @@ const deleteJob = asyncHandler(async (req, res) => {
   if (mongoose.models.Application) {
     await mongoose.models.Application.deleteMany({ job: job._id });
   }
+  if (mongoose.models.Milestone) {
+    await mongoose.models.Milestone.deleteMany({ job: job._id });
+  }
   await job.deleteOne();
 
   res.status(200).json({ success: true, data: { message: 'Job deleted' } });
