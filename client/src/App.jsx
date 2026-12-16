@@ -2,6 +2,8 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
+import Login from './pages/Login';
+import Register from './pages/Register';
 
 function Placeholder({ title }) {
   return (
@@ -20,8 +22,8 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Placeholder title="Browse Jobs" />} />
             <Route path="/jobs/:id" element={<Placeholder title="Job Detail" />} />
-            <Route path="/login" element={<Placeholder title="Login" />} />
-            <Route path="/register" element={<Placeholder title="Register" />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
             <Route
               path="/post-job"
               element={

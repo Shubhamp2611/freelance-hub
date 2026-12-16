@@ -235,6 +235,13 @@ Agent: add one block per file using this template.
 - Why it is written this way: Prevents flashing protected pages before `/auth/me` resolves by checking `loading` first.
 - Check yourself: What is the security trade-off of storing the JWT in `localStorage`?
 
+### client/src/pages/Login.jsx & Register.jsx
+- Purpose: Controlled login and registration forms with role selection, field-level API validation errors, and post-auth redirects.
+- Key parts: Calls `login` / `register` from `useAuth()`, maps validation errors via `getApiError`, disables submit while `submitting`.
+- Connects to: `context/AuthContext.jsx`, `api/client.js`, `components/ErrorMessage.jsx`.
+- Why it is written this way: Redirects clients to `/my-jobs` and freelancers to `/` so each role lands on its primary workspace.
+- Check yourself: How are Zod field errors from the server displayed under each input?
+
 ## 5. Decisions
 Record any choice made where the spec was silent.
 
