@@ -6,6 +6,10 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Jobs from './pages/Jobs';
 import JobDetail from './pages/JobDetail';
+import PostJob from './pages/PostJob';
+import EditJob from './pages/EditJob';
+import MyJobs from './pages/MyJobs';
+import JobApplicants from './pages/JobApplicants';
 
 function Placeholder({ title }) {
   return (
@@ -30,7 +34,7 @@ export default function App() {
               path="/post-job"
               element={
                 <ProtectedRoute role="client">
-                  <Placeholder title="Post Job" />
+                  <PostJob />
                 </ProtectedRoute>
               }
             />
@@ -38,7 +42,7 @@ export default function App() {
               path="/jobs/:id/edit"
               element={
                 <ProtectedRoute role="client">
-                  <Placeholder title="Edit Job" />
+                  <EditJob />
                 </ProtectedRoute>
               }
             />
@@ -46,7 +50,7 @@ export default function App() {
               path="/my-jobs"
               element={
                 <ProtectedRoute role="client">
-                  <Placeholder title="My Jobs" />
+                  <MyJobs />
                 </ProtectedRoute>
               }
             />
@@ -54,7 +58,7 @@ export default function App() {
               path="/my-jobs/:id/applicants"
               element={
                 <ProtectedRoute role="client">
-                  <Placeholder title="Job Applicants" />
+                  <JobApplicants />
                 </ProtectedRoute>
               }
             />

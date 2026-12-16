@@ -249,6 +249,13 @@ Agent: add one block per file using this template.
 - Why it is written this way: Separating `filters` (input state) from `applied` (query state) avoids firing an API request on every keystroke.
 - Check yourself: Why is the apply form only shown when `user?.role === 'freelancer' && job.status === 'open'`?
 
+### client/src/pages/PostJob.jsx, EditJob.jsx, MyJobs.jsx & JobApplicants.jsx
+- Purpose: Client-only workspace to create jobs, edit open jobs, delete jobs, and accept/reject applicants.
+- Key parts: `PostJob`/`EditJob` parse comma-separated skills and display field-level errors; `MyJobs` confirms deletions; `JobApplicants` calls `PATCH /applications/:id/status` and refreshes.
+- Connects to: `ProtectedRoute.jsx`, `api/client.js`, `Loader.jsx`, `ErrorMessage.jsx`.
+- Why it is written this way: Refetching `JobApplicants` after accepting automatically reflects the rejected status of all other pending applicants.
+- Check yourself: Why is the Edit button hidden on closed jobs in `MyJobs.jsx`?
+
 ## 5. Decisions
 Record any choice made where the spec was silent.
 
