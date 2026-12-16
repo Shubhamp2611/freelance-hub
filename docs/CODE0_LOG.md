@@ -14,7 +14,7 @@
 ---
 
 ## C1 — T-104 Apply to a job
-Suggested prompt (agent-prepared; edit freely): "In this Express/Mongoose project, add POST /api/jobs/:id/applications for freelancers. Follow the existing controller/validator/route structure. Prevent duplicate applications using the unique index and return 409, reject closed jobs with 400, and use ApiError + asyncHandler."
+Suggested prompt (agent-prepared; edit freely): "In `server/src/`, create `models/Application.js` (job ref Job, freelancer ref User, proposal 20-1000, bidAmount >= 1, status pending/accepted/rejected default pending, timestamps, unique compound index on { job: 1, freelancer: 1 }) and `validators/application.schema.js` (validate `:id` ObjectId, `proposal` 20-1000, `bidAmount` >= 1). Add `POST /api/jobs/:id/applications` for freelancers (`auth`, `requireRole('freelancer')`, `validate`) in `controllers/application.controller.js` and mount it on `routes/job.routes.js`. Return 404 if job not found, 400 if job is closed, 409 on duplicate application (via unique index / code 11000), and 201 `{ success: true, data: application }`. Use `ApiError` + `asyncHandler`."
 (Entry to be filled by the human.)
 
 ## C2 — T-202 Auth and jobs tests

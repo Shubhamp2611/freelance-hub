@@ -172,6 +172,20 @@ Agent: add one block per file using this template.
 - Why it is written this way: `/mine` must precede `/:id` so Express does not treat `"mine"` as a job ID and fail ObjectId validation.
 - Check yourself: What happens if `/jobs/:id` is registered before `/jobs/mine`?
 
+### server/src/models/Application.js
+- Purpose: Defines the Mongoose `Application` schema linking a freelancer's proposal and bid to a job.
+- Key parts: `job` ref `Job`, `freelancer` ref `User`, `proposal` (20-1000), `bidAmount` (>= 1), `status` (`pending`|`accepted`|`rejected`), unique compound index `{ job: 1, freelancer: 1 }`.
+- Connects to: `controllers/application.controller.js`, `controllers/job.controller.js` (cascade delete).
+- Why it is written this way: A database-level unique index prevents race-condition duplicate applications; `errorHandler` maps `11000` to `409`.
+- Check yourself: Why is a unique compound index safer than only checking `Application.findOne(...)` in code?
+
+### server/src/validators/application.schema.js & controllers/application.controller.js
+- Purpose: Validates application input and handles `POST /api/jobs/:id/applications`.
+- Key parts: `applyToJobSchema` (ObjectId param + proposal/bidAmount), `applyToJob` checks job exists (404) and is open (400), then creates the application.
+- Connects to: `routes/job.routes.js`, `models/Job.js`, `models/Application.js`.
+- Why it is written this way: Keeps duplicate-check error handling in `errorHandler` instead of duplicating `try/catch` in the controller.
+- Check yourself: What HTTP status codes can `POST /api/jobs/:id/applications` return and why?
+
 ## 5. Decisions
 Record any choice made where the spec was silent.
 

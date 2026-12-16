@@ -8,6 +8,7 @@ const {
   jobIdParamSchema,
   listJobsSchema,
 } = require('../validators/job.schema');
+const { applyToJobSchema } = require('../validators/application.schema');
 const {
   listJobs,
   getMyJobs,
@@ -16,6 +17,7 @@ const {
   updateJob,
   deleteJob,
 } = require('../controllers/job.controller');
+const { applyToJob } = require('../controllers/application.controller');
 
 const router = express.Router();
 
@@ -25,5 +27,6 @@ router.get('/:id', validate(jobIdParamSchema), getJob);
 router.post('/', auth, requireRole('client'), validate(createJobSchema), createJob);
 router.put('/:id', auth, requireRole('client'), validate(updateJobSchema), updateJob);
 router.delete('/:id', auth, requireRole('client'), validate(jobIdParamSchema), deleteJob);
+router.post('/:id/applications', auth, requireRole('freelancer'), validate(applyToJobSchema), applyToJob);
 
 module.exports = router;
