@@ -177,5 +177,24 @@ describe('Jobs endpoints', () => {
 
     const badId = await request(app).get('/api/jobs/not-a-valid-id');
     expect(badId.status).toBe(400);
+
+    const freelancer = await registerUser('Free Mine', 'fm@test.com', 'freelancer');
+    const fMine = await request(app)
+      .get('/api/jobs/mine')
+      .set('Authorization', `Bearer ${freelancer.token}`);
+    expect(fMine.status).toBe(403);
+
+    const badLimit = await request(app).get('/api/jobs?limit=51');
+    expect(badLimit.status).toBe(400);
+
+    const zeroBudget = await request(app)
+      .post('/api/jobs')
+      .set('Authorization', `Bearer ${client.token}`)
+      .send({
+        title: 'Zero Budget Job',
+        description: 'Testing that budget 0 is rejected with 400.',
+        budget: 0,
+      });
+    expect(zeroBudget.status).toBe(400);
   });
 });

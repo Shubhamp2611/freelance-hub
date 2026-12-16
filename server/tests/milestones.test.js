@@ -118,5 +118,20 @@ describe('Milestones & simulated payment endpoints', () => {
       paidAmount: 400,
       remainingAmount: 600,
     });
+
+    // Double-complete and double-pay are rejected with 400
+    const doubleComplete = await request(app)
+      .patch(`/api/milestones/${m1Id}/complete`)
+      .set('Authorization', `Bearer ${f1.token}`);
+    expect(doubleComplete.status).toBe(400);
+
+    const doublePay = await request(app)
+      .patch(`/api/milestones/${m1Id}/pay`)
+      .set('Authorization', `Bearer ${c1.token}`);
+    expect(doublePay.status).toBe(400);
+
+    // Unauthenticated access returns 401
+    const unauth = await request(app).get(`/api/jobs/${jobId}/milestones`);
+    expect(unauth.status).toBe(401);
   });
 });

@@ -79,7 +79,10 @@ Express 4 App (helmet, cors, morgan, express.json)
 FreelanceHub was built spec-first using [spec/SPEC.md](spec/SPEC.md) and [spec/TASKS.md](spec/TASKS.md), with per-file architecture notes maintained in [docs/EXPLAINER.md](docs/EXPLAINER.md) and manual verification tracked in [docs/TESTING.md](docs/TESTING.md).
 
 ## Code0 Tasks
-Planned Code0 prompts and entry templates are documented in [docs/CODE0_LOG.md](docs/CODE0_LOG.md).
+Real Code0 VS Code extension sessions are documented in [docs/CODE0_LOG.md](docs/CODE0_LOG.md):
+1. **Controller authorization & edge-case review** — Reviewed `job.controller.js` and `application.controller.js`, independently verified route-level `requireRole` middleware and MongoDB `$text` behavior via `npm test`, and rejected false-positive suggestions.
+2. **Frontend auth & 401 auto-logout walkthrough** — Used Code0 to trace `localStorage` token persistence, `/auth/me` hydration, and Axios 401 interceptor cleanup in `AuthContext.jsx` and `client.js`.
+3. **Test coverage gap analysis** — Used Code0 to identify missing edge-case tests (`limit=51`, freelancer `/jobs/mine` 403, milestone double-complete/double-pay 400) and added them to the Jest suite.
 
 ## Known Limitations
 - No refresh tokens (single 7-day JWT)
