@@ -242,6 +242,13 @@ Agent: add one block per file using this template.
 - Why it is written this way: Redirects clients to `/my-jobs` and freelancers to `/` so each role lands on its primary workspace.
 - Check yourself: How are Zod field errors from the server displayed under each input?
 
+### client/src/components/JobCard.jsx, pages/Jobs.jsx & pages/JobDetail.jsx
+- Purpose: Provides the public job marketplace listing with search/skill/budget filters, pagination, and job detail view with freelancer application form.
+- Key parts: `Jobs` queries `/api/jobs` with query params; `JobCard` displays summary & skills; `JobDetail` loads `/api/jobs/:id` and submits `POST /api/jobs/:id/applications`.
+- Connects to: `api/client.js`, `context/AuthContext.jsx`, `Loader.jsx`, `ErrorMessage.jsx`.
+- Why it is written this way: Separating `filters` (input state) from `applied` (query state) avoids firing an API request on every keystroke.
+- Check yourself: Why is the apply form only shown when `user?.role === 'freelancer' && job.status === 'open'`?
+
 ## 5. Decisions
 Record any choice made where the spec was silent.
 

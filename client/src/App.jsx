@@ -4,6 +4,8 @@ import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import Jobs from './pages/Jobs';
+import JobDetail from './pages/JobDetail';
 
 function Placeholder({ title }) {
   return (
@@ -20,8 +22,8 @@ export default function App() {
         <Navbar />
         <main className="container main-content">
           <Routes>
-            <Route path="/" element={<Placeholder title="Browse Jobs" />} />
-            <Route path="/jobs/:id" element={<Placeholder title="Job Detail" />} />
+            <Route path="/" element={<Jobs />} />
+            <Route path="/jobs/:id" element={<JobDetail />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route
