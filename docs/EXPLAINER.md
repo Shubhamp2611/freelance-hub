@@ -22,10 +22,10 @@ Browser (React) --axios--> Express app --> middleware chain --> controller --> M
 | JUnit + MockMvc | Jest + Supertest |
 
 ## 3. Request lifecycles (agent: complete these with real file and function names)
-- Register / login
-- Post a job (client)
-- Apply to a job (freelancer)
-- Accept an applicant (client)
+- **Register / login**: `POST /api/auth/register` or `/login` -> `auth.routes.js` -> `validate(registerSchema|loginSchema)` -> `auth.controller.js` (`register` / `login`) -> `User` model (`pre('save')` hashes password / `comparePassword` checks hash) -> `signToken` returns `{ user, token }` without `password`.
+- **Post a job (client)**: `POST /api/jobs` -> `job.routes.js` -> `auth` (verifies JWT, sets `req.user`) -> `requireRole('client')` -> `validate(createJobSchema)` -> `job.controller.js` (`createJob`) -> `Job.create` -> `201 { success: true, data: job }`.
+- **Apply to a job (freelancer)**: `POST /api/jobs/:id/applications` -> `job.routes.js` -> `auth` -> `requireRole('freelancer')` -> `validate(applyToJobSchema)` -> `application.controller.js` (`applyToJob`) -> checks `Job.findById` (404) & `job.status === 'open'` (400) -> `Application.create` (unique index `{ job, freelancer }` triggers `11000` -> `errorHandler` 409) -> `201`.
+- **Accept an applicant (client)**: `PATCH /api/applications/:id/status` -> `application.routes.js` -> `auth` -> `requireRole('client')` -> `validate(updateApplicationStatusSchema)` -> `application.controller.js` (`updateApplicationStatus`) -> `findOwnedJob` (404/403) -> checks `application.status === 'pending'` (400) -> sets `accepted`, closes `Job`, bulk-rejects other `pending` applications for that job.
 
 ## 4. Per-file notes
 Agent: add one block per file using this template.
@@ -271,6 +271,9 @@ Agent: add one block per file using this template.
 - Check yourself: Which 4 endpoints call `findOwnedJob`?
 
 ## 5. Decisions
+- **Axios 401 handling without hard reload**: `api/client.js` registers an `onUnauthorized` callback from `AuthContext` so a `401` response clears React auth state cleanly instead of calling `window.location.href`.
+- **Cascade delete guard in `job.controller.js`**: Uses `mongoose.models.Application` so `deleteJob` deletes related applications without circular model imports.
+- **Validation schema structure**: `middleware/validate.js` accepts `{ params, query, body }` so a single middleware call validates URL ObjectIds, query filters, and request bodies uniformly.
 Record any choice made where the spec was silent.
 
 ## 6. MERN gaps to study (priority order)
